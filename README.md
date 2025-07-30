@@ -10,34 +10,34 @@
 
 ## Chapter I
 
-CI/CD is a set of practices that allow developers to establish and simplify the process of deploying the application they develop. Continuous integration allows the application development process to be presented as a sequence of small iterations, each of which tries to maintain continuity when it comes to integrating changes. This means that the code is modified in the version control system, automatically built and tested with each significant modification. Continuous delivery is responsible for deploying the built application to the target environment. In this way, CI/CD principles allow changes to reach production safely and continuously.
+**CI/CD** is a set of practices that allows developers to streamline the application deployment process. With continuous integration, the application development process is presented as a sequence of small iterations, each of which aims to maintain continuity when integrating changes. This means that code modifications are automatically built and tested in the version control system with each significant change. Continuous delivery deploys the built application to the target environment. Thus, CI/CD principles enable changes to safely and continuously reach production.
 
 ## Chapter II
 
-The result of the work must be a report with detailed descriptions of the implementation of each of the points with screenshots. The report is prepared as a markdown file in the `src` directory named `REPORT.MD`.
+The result of the work must be a report with detailed descriptions and screenshots of the implementation of each point. Prepare the report as a Markdown file in the `src` directory named `REPORT.MD`.
 
-## Part 1. CI and CD setup
+## Part 1. CI and CD Setup
 
-**== Task ==**
+### Task:
 
-1) Clone a working repository
+1. Clone a working repository.
 
-2) Get access to a remote Kubernetes cluster
+2. Get access to a remote Kubernetes cluster.
 
-3) Create a separate namespace for the gitlab runner
+3. Create a separate namespace for the GitLab Runner.
 
-4) Install a GitLab runner in a Kubernetes cluster: you can use the helm chart for the GitLab runner to install it in your Kubernetes cluster. The helm chart will automatically create a deployment for the runner, which will create one or more modules that execute application container jobs.
+4. Install a GitLab Runner in a Kubernetes cluster: use the Helm chart for the GitLab Runner to install it in your Kubernetes cluster. The Helm chart automatically creates a deployment for the Runner, which creates one or more modules that execute application container jobs.
 
-5) Create a secret to store the gitlab registration token.
+5. Create a secret to store the GitLab registration token.
 
-6) Create a `config.toml` configuration file to use the kubernetes runner installed on the given cluster. There you must also specify the resource limits and the docker image (e.g.`docker:stable`). Register the installed runner using the written configuration file.
+6. Create a `config.toml` configuration file to use the Kubernetes Runner installed on the given cluster. In this file, you must also specify the resource limits and the Docker image (e.g., `docker:stable`). Register the installed Runner using the configuration file.
 
-7) Develop the following Pipeline:
+7. Develop the following Pipeline:
 
-- build - building the application (run automatically for branches with the prefix `feature_`)
-- test - running unit tests and postman functional tests via the newman utility (run automatically for branches with the prefix `feature_`)
-- staging - running an application in a staging environment (run manually and only for tags)
+   - build — building the application (run automatically for branches with the prefix `feature_`);
+   - test — running unit tests and Postman functional tests via the Newman utility (run automatically for branches with the prefix `feature_`);
+   - staging — running an application in a staging environment (run manually and only for tags).
 
-8) Use secrets to pass private keys to services for authorization (application.properties file in services source code directory).
+8. Use secrets to pass private keys to services for authorization (`application.properties` file in the services' source code directory).
 
-9) Make a change to the application code. Add a new dependency to the pom.xml file and commit the change.
+9. Make a change to the application code. Add a new dependency to the `pom.xml` file and commit the change.
