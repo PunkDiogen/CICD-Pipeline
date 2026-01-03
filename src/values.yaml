@@ -1,5 +1,10 @@
 gitlabUrl: "https://git.21-school.ru"
 
+serviceAccount:
+  create: false
+  name: gitlab-runner
+
+
 extraEnvFrom:
   REGISTRATION_TOKEN:
     secretKeyRef:
