@@ -17,7 +17,7 @@ runners:
 
       [runners.kubernetes]
         namespace = "gitlab-runner"
-        service_account = "default"
+        service_account = "gitlab-runner"
         image = "docker:stable"
         cpu_request = "100m"
         cpu_limit = "2"
