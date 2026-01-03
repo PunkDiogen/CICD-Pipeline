@@ -4,8 +4,6 @@ stages:
 test_k8s_runner:
   stage: test
   image: alpine:latest
-  tags:
-    - kubernetes
   script:
     - echo "Runner works in Kubernetes!"
     - echo "System info:"
