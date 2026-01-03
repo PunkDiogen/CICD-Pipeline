@@ -4,22 +4,18 @@ metadata:
   namespace: gitlab-runner
   name: gitlab-runner-role
 rules:
+  apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: gitlab-runner
+  name: gitlab-runner-role
+rules:
   - apiGroups: [""]
-    resources: ["secrets"]
-    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-
-  - apiGroups: [""]
-    resources: ["pods"]
-    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
-  
-  - apiGroups: [""]
-    resources: ["pods/exec"]
-    verbs: ["create", "get", "list", "watch"]
-
-  - apiGroups: [""]
-    resources: ["pods/log"]
-    verbs: ["get", "list", "watch"]
-
-  - apiGroups: [""]
-    resources: ["configmaps"]
+    resources: 
+      - "secrets"
+      - "pods"
+      - "pods/exec"
+      - "pods/attach"
+      - "pods/log"
+      - "configmaps"
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
