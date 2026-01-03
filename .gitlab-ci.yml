@@ -8,6 +8,5 @@ test_k8s_runner:
     - kubernetes
   script:
     - echo "Runner works in Kubernetes!"
-    - echo "Time: $(date)"
     - echo "System info:"
     - uname -a
