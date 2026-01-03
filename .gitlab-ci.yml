@@ -7,22 +7,7 @@ test_k8s_runner:
   tags:
     - kubernetes
   script:
-    - echo "✅ Раннер работает в Kubernetes!"
-    - echo "Текущее время: $(date)"
-    - echo "Информация о системе:"
+    - echo "Runner works in Kubernetes!"
+    - echo "Time: $(date)"
+    - echo "System info:"
     - uname -a
-    - echo "========================================"
-    - echo "🚀 Тестирование GitLab Runner в Kubernetes"
-    - echo "========================================"
-    - echo "Job ID: $CI_JOB_ID"
-    - echo "Project: $CI_PROJECT_NAME"
-    - echo "Runner: $CI_RUNNER_DESCRIPTION"
-    - echo ""
-    - echo "📦 System information:"
-    - uname -a
-    - echo ""
-    - echo "💾 Disk space:"
-    - df -h
-    - echo ""
-    - echo "✅ Тест завершен успешно!"
-    - echo "Раннер корректно работает в кластере Kubernetes"
