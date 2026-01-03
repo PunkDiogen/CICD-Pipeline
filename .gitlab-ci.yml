@@ -6,5 +6,5 @@ test_k8s_runner:
   image: alpine:latest
   script:
     - echo "Runner works in Kubernetes!"
-    - echo "System info:"
+    - echo "System info:asd"
     - uname -a
