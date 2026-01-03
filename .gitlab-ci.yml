@@ -1,0 +1,12 @@
+test_runner:
+  stage: test
+  image: alpine:latest
+  tags:
+    - kubernetes  # тэг из твоего config.toml
+  script:
+    - echo "✅ Раннер работает в Kubernetes!"
+    - echo "Текущее время: $(date)"
+    - echo "Информация о системе:"
+    - uname -a
+    - echo "Доступная память:"
+    - free -m
