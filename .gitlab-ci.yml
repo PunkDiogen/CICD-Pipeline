@@ -5,7 +5,8 @@ stages:
 
 variables:
  DOCKER_CONFIG: /kaniko/.docker
- IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH_SLUG
+ IMAGE: $CI_REGISTRY/$DOCKER_PROJECT_PATH
+ DOCKER_PROJECT_PATH: "students_repo/waldokel/do13_cicd_pipeline_id_1294127_1"
 
 debug_vars:
   stage: .pre
@@ -38,7 +39,7 @@ build_booking:
      - /kaniko/executor 
         --dockerfile="src/services/booking-service/Dockerfile" 
         --context="dir://$CI_PROJECT_DIR/src/services/booking-service" 
-        --destination="$CI_REGISTRY/$CI_PROJECT_PATH/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"  
+        --destination="$IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"  
         --cache=true 
         --cache-repo="$CI_REGISTRY/$CI_PROJECT_PATH/cache"
 
