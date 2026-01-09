@@ -4,7 +4,6 @@ stages:
 variables:
  DOCKER_CONFIG: /kaniko/.docker
  IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH
- FF_KUBERNETES_HONOR_ENTRYPOINT: "true"
 
 .before_script: &before_script
   before_script:
