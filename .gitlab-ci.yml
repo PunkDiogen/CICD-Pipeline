@@ -13,7 +13,7 @@ variables:
 .build_templates: &build_templates
   stage: build
   image:
-    name: gcr.io/kaniko-project/executor:latest
+    name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]   
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
@@ -26,7 +26,7 @@ build_booking:
     SERVICE_NAME: "booking"
   script:
      - /kaniko/executor \
-        --dockerfile=/src/services/booking-service/Dockerfile \
+        --dockerfile="src/services/booking-service/Dockerfile" \
         --context=dir://$CI_PROJECT_DIR/src/services/booking-service \
         --destination=$IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA \
         --cache=true \
