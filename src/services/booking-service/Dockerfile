@@ -2,17 +2,12 @@ FROM eclipse-temurin:11-jdk-alpine AS build
 
 WORKDIR /app
 
-COPY .mvn/ .mvn/
+RUN apk add --no-cache maven
 
-COPY mvnw ./
 COPY pom.xml ./
-
-RUN chmod +x mvnw
-RUN ./mvnw dependency:go-offline
-
 COPY src/ src/
 
-RUN  ./mvnw package -DskipTests
+RUN mvn package -DskipTests
 
 FROM eclipse-temurin:11-jdk-alpine AS runtime
 
