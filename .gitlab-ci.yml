@@ -1,6 +1,15 @@
 stages:
   - build
 
+debug_vars:
+  stage: .pre
+  script:
+    - echo "CI_REGISTRY = $CI_REGISTRY"
+    - echo "CI_REGISTRY_IMAGE = $CI_REGISTRY_IMAGE"
+    - echo "CI_REGISTRY_URL = $CI_REGISTRY_URL"
+    - echo "Все CI_ переменные:"
+    - printenv | grep CI_ | sort
+    
 variables:
  DOCKER_CONFIG: /kaniko/.docker
  IMAGE: $CI_REGISTRY/students_repo/waldokel
