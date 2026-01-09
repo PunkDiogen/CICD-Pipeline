@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "rabbit-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "rabbit"
+
+  template:
+    metadata:
+      labels:
+        app: "rabbit"
+  
+
+    spec:
+      containers:
+        - name: "rabbit"
+          image: rabbitmq:3-management-alpine
+          ports:
+            - containerPort: 5672
+          env:
+          - name: "RABBITMQ_DEFAULT_USER" 
+            value: "guest"
+
+          - name: "RABBITMQ_DEFAULT_PASS" 
+            value: "guest"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "rabbitmq-svc"
+
+spec:
+  selector:
+    app: "rabbit"
+
+  ports:
+    - port: 5672
+      targetPort: 5672

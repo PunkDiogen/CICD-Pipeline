@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: "session-svc"
+
+spec:
+  selector:
+    app: "session"
+
+  ports:
+    - port: 8081
+      targetPort: 8081
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "hotel-svc"
+
+spec:
+  selector:
+    app: "hotel"
+
+  ports:
+    - port: 8082
+      targetPort: 8082
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "payment-svc"
+
+spec:
+  selector:
+    app: "payment"
+
+  ports:
+    - port: 8084
+      targetPort: 8084
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "loyalty-svc"
+
+spec:
+  selector:
+    app: "loyalty"
+
+  ports:
+    - port: 8085
+      targetPort: 8085
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "report-svc"
+
+spec:
+  selector:
+    app: "report"
+
+  ports:
+    - port: 8086
+      targetPort: 8086
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "booking-svc"
+
+spec:
+  selector:
+    app: "booking"
+
+  ports:
+    - port: 8083
+      targetPort: 8083
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "gateway-svc"
+
+spec:
+  selector:
+    app: "gateway"
+
+  ports:
+    - port: 8087
+      targetPort: 8087

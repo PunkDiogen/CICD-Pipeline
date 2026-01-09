@@ -1,0 +1,539 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "session-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "session"
+
+  template:
+      metadata:
+        labels:
+          app: "session"
+
+      spec:
+        containers:
+          - name: "session"
+            image: punkdiogen/session-service
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "session.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "users_db"
+              
+              - name: "SERVER_ADDRESS"
+                value: "0.0.0.0"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "hotel-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "hotel"
+
+  template:
+      metadata:
+        labels:
+          app: "hotel"
+
+      spec:
+        containers:
+          - name: "hotel"
+            image: punkdiogen/hotel-service
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "hotel.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "hotels_db"
+              
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "payment-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "payment"
+
+  template:
+      metadata:
+        labels:
+          app: "payment"
+
+      spec:
+        containers:
+          - name: "payment"
+            image: punkdiogen/payment-service
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "payment.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "payments_db"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "loyalty-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "loyalty"
+
+  template:
+      metadata:
+        labels:
+          app: "loyalty"
+
+      spec:
+        containers:
+          - name: "loyalty"
+            image: punkdiogen/loyalty-service
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "loyalty.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "balances_db"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "report-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "report"
+
+  template:
+      metadata:
+        labels:
+          app: "report"
+
+      spec:
+        containers:
+          - name: "report"
+            image: punkdiogen/report-service
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "report.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "RABBIT_MQ_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "rabbitmq.host"
+
+              - name: "RABBIT_MQ_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "rabbitmq.port"
+              
+              - name: "RABBIT_MQ_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "RABBITMQ_USER"
+
+              - name: "RABBIT_MQ_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "RABBITMQ_PASSWORD"
+
+              - name: "RABBIT_MQ_QUEUE_NAME"
+                value: "messagequeue"
+
+              - name: "RABBIT_MQ_EXCHANGE"
+                value: "messagequeue-exchange"
+
+              - name: "POSTGRES_DB"
+                value: "statistics_db"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "booking-deployment"
+
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "booking"
+
+  template:
+      metadata:
+        labels:
+          app: "booking"
+
+      spec:
+        containers:
+          - name: "booking"
+            image: punkdiogen/booking-service:v2.0.1
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "booking.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "RABBIT_MQ_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "rabbitmq.host"
+
+              - name: "RABBIT_MQ_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "rabbitmq.port"
+              
+              - name: "RABBIT_MQ_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "RABBITMQ_USER"
+
+              - name: "RABBIT_MQ_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: "app-secret"
+                      key: "RABBITMQ_PASSWORD"
+
+              - name: "HOTEL_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "hotel.host"
+
+              - name: "HOTEL_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "hotel.port"
+              
+              - name: "PAYMENT_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "payment.host"
+
+              - name: "PAYMENT_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "payment.port"
+
+              - name: "LOYALTY_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "loyalty.host"
+
+              - name: "LOYALTY_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "loyalty.port"
+
+
+              - name: "RABBIT_MQ_QUEUE_NAME"
+                value: "messagequeue"
+
+              - name: "RABBIT_MQ_EXCHANGE"
+                value: "messagequeue-exchange"
+
+              - name: "POSTGRES_DB"
+                value: "reservations_db"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "gateway-deployment"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "gateway"
+
+  template:
+      metadata:
+        labels:
+          app: "gateway"
+
+      spec:
+        containers:
+          - name: "gateway"
+            image: punkdiogen/gateway-service
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "gateway.port"
+              
+              - name: "SESSION_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "session.host"
+
+              - name: "SESSION_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "session.port"
+
+              - name: "HOTEL_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "hotel.host"
+
+              - name: "HOTEL_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "hotel.port"
+
+              - name: "BOOKING_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "booking.host"
+
+              - name: "BOOKING_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "booking.port"
+
+              - name: "PAYMENT_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "payment.host"
+
+              - name: "PAYMENT_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "payment.port"
+
+              - name: "LOYALTY_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "loyalty.host"
+
+              - name: "LOYALTY_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "loyalty.port"
+
+              - name: "REPORT_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "report.host"
+
+              - name: "REPORT_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: "hosts-config"
+                      key: "report.port"
+
+              - name: "SERVER_ADDRESS"
+                value: "0.0.0.0"

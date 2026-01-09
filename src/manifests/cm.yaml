@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "hosts-config"
+
+data:
+  postgres.host: "postgres-svc"
+  postgres.port: "5432"
+
+  rabbitmq.host: "rabbitmq-svc"
+  rabbitmq.port: "5672"
+
+  gateway.host: "gateway-svc"
+  gateway.port: "8087"
+
+  booking.host: "booking-svc"
+  booking.port: "8083"
+
+  hotel.host: "hotel-svc"
+  hotel.port: "8082"
+
+  loyalty.host: "loyalty-svc"
+  loyalty.port: "8085"
+
+  payment.host: "payment-svc"
+  payment.port: "8084"
+
+  report.host: "report-svc"
+  report.port: "8086"
+
+  session.host: "session-svc"
+  session.port: "8081"
+
