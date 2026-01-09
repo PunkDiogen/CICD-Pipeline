@@ -23,15 +23,11 @@ build_booking:
   variables:
     SERVICE_NAME: "booking"
   script:
-      - |
-         echo "CI_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE"
-         echo "Full destination: $CI_REGISTRY_IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"
-        
-         /kaniko/executor
-          --dockerfile="src/services/booking-service/Dockerfile"
-          --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
-          --destination="$CI_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHORT_SHA"
-          --cache=true
-          --cache-repo="$CI_REGISTRY/$CI_PROJECT_PATH/cache"
+    /kaniko/executor
+      --dockerfile="src/services/booking-service/Dockerfile"
+      --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
+      --destination="$CI_REGISTRY/$CI_PROJECT_PATH:$CI_COMMIT_SHORT_SHA"
+      --cache=true
+      --cache-repo="$CI_REGISTRY/$CI_PROJECT_PATH/cache"
 
 
