@@ -13,7 +13,7 @@ variables:
 .build_templates: &build_templates
   stage: build
   image:
-    name: gcr.azk8s.cn/kaniko-project/executor:debug
+    name: docker.io/kanicontainer/executor:debug
     entrypoint: [""]   
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
