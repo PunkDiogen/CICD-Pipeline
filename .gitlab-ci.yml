@@ -4,6 +4,18 @@ stages:
 variables:
  DOCKER_CONFIG: /kaniko/.docker
 
+debug:
+  stage: .pre
+  script:
+    - echo "=== Все переменные ==="
+    - echo "CI_REGISTRY: $CI_REGISTRY"
+    - echo "CI_REGISTRY_USER: $CI_REGISTRY_USER"
+    - echo "CI_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD"
+    - echo "CI_JOB_TOKEN: ${CI_JOB_TOKEN:0:10}..."  # Первые 10 символов
+    - echo "CI_PROJECT_PATH: $CI_PROJECT_PATH"
+    - echo "CI_PROJECT_PATH_SLUG: $CI_PROJECT_PATH_SLUG"
+    - echo "======================"
+    
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
