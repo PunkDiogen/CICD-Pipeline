@@ -7,7 +7,7 @@ variables:
  DOCKER_CONFIG: /kaniko/.docker
  IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH_SLUG
 
- debug_vars:
+debug_vars:
   stage: .pre
   script:
     - echo "CI_REGISTRY = $CI_REGISTRY"
