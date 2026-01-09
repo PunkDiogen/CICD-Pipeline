@@ -2,37 +2,20 @@ stages:
   - build
 
 variables:
-  DOCKER_CONFIG: /kaniko/.docker
+ DOCKER_CONFIG: /kaniko/.docker
 
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
-    - |
-      # Создаем правильный config.json
-      cat > /kaniko/.docker/config.json << EOF
-      {
-        "auths": {
-          "$CI_REGISTRY": {
-            "auth": "$(echo -n "gitlab-ci-token:$CI_JOB_TOKEN" | base64 | tr -d '\n')"
-          }
-        }
-      }
-      EOF
-    - echo "=== Debug ==="
-    - echo "CI_REGISTRY: $CI_REGISTRY"
-    - echo "CI_PROJECT_PATH: $CI_PROJECT_PATH"
-    - echo "CI_PROJECT_PATH_SLUG: $CI_PROJECT_PATH_SLUG"
-    - echo "CI_JOB_TOKEN exists: $(if [ -n "$CI_JOB_TOKEN" ]; then echo 'YES'; else echo 'NO'; fi)"
-    - echo "============="
-
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"auth\":\"$(echo -n ${CI_REGISTRY_USER}:${CI_REGISTRY_PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
 .build_templates: &build_templates
   stage: build
   image:
     name: gcr.io/kaniko-project/executor:debug
-    entrypoint: [""]
+    entrypoint: [""]   
   rules:
-    - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-      when: always
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
   <<: *before_script
 
 build_booking:
@@ -40,25 +23,11 @@ build_booking:
   variables:
     SERVICE_NAME: "booking"
   script:
-    - |
-      # Преобразуем путь для Docker (убираем недопустимые символы)
-      DOCKER_PROJECT_PATH=$(echo "$CI_PROJECT_PATH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_.-]/-/g')
-      
-      # Создаем полный путь к образу
-      DESTINATION="$CI_REGISTRY/$DOCKER_PROJECT_PATH/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"
-      CACHE_REPO="$CI_REGISTRY/$DOCKER_PROJECT_PATH/cache"
-      
-      echo "=== Build Information ==="
-      echo "Destination: $DESTINATION"
-      echo "Cache repo: $CACHE_REPO"
-      echo "========================="
-      
-      /kaniko/executor \
-        --verbosity=info \
-        --dockerfile="src/services/booking-service/Dockerfile" \
-        --context="dir://$CI_PROJECT_DIR/src/services/booking-service" \
-        --destination="$DESTINATION" \
-        --cache=true \
-        --cache-repo="$CACHE_REPO"
+    /kaniko/executor
+      --dockerfile="src/services/booking-service/Dockerfile"
+      --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
+      --destination="$CI_REGISTRY/students_repo/waldokel/do13_ci_cd/:$CI_COMMIT_SHORT_SHA"
+      --cache=true
+      --cache-repo="$CI_REGISTRY/$CI_PROJECT_PATH/cache"
 
 
