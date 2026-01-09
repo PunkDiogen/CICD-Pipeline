@@ -1,21 +1,8 @@
 stages:
   - build
 
-
-
 variables:
  DOCKER_CONFIG: /kaniko/.docker
- IMAGE: $CI_REGISTRY/$DOCKER_PROJECT_PATH
- DOCKER_PROJECT_PATH: "students_repo/waldokel/do13_cicd_pipeline_id_1294127_1"
-
-debug_vars:
-  stage: .pre
-  script:
-    - echo "CI_REGISTRY = $CI_REGISTRY"
-    - echo "CI_REGISTRY_IMAGE = $CI_REGISTRY_IMAGE"
-    - echo "CI_REGISTRY_URL = $CI_REGISTRY_URL"
-    - echo "Все CI_ переменные:"
-    - printenv | grep CI_ | sort
 
 .before_script: &before_script
   before_script:
@@ -36,11 +23,15 @@ build_booking:
   variables:
     SERVICE_NAME: "booking"
   script:
-     - /kaniko/executor 
-        --dockerfile="src/services/booking-service/Dockerfile" 
-        --context="dir://$CI_PROJECT_DIR/src/services/booking-service" 
-        --destination="$CI_REGISTRY_IMAGE/booking:$CI_COMMIT_SHORT_SHA"  
-        --cache=true 
-        --cache-repo="$CI_REGISTRY_IMAGE/cache"
+      - |
+         echo "CI_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE"
+         echo "Full destination: $CI_REGISTRY_IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"
+        
+         /kaniko/executor
+          --dockerfile="src/services/booking-service/Dockerfile"
+          --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
+          --destination="$CI_REGISTRY_IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA"
+          --cache=true
+          --cache-repo="$CI_REGISTRY_IMAGE/cache"
 
 
