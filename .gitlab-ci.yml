@@ -3,7 +3,7 @@ stages:
 
 variables:
  DOCKER_CONFIG: /kaniko/.docker
- IMAGE: $CI_REGISTRY/$CI_PROJECT_PATH
+ IMAGE: $CI_REGISTRY/PUNKDIOGEN
 
 .before_script: &before_script
   before_script:
