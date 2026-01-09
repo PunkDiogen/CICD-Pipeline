@@ -24,7 +24,7 @@ build_booking:
   variables:
     SERVICE_NAME: "booking"
   script:
-     - /kaniko/executor \
+     - /kaniko/executor
         --dockerfile="src/services/booking-service/Dockerfile" \
         --context=dir://$CI_PROJECT_DIR/src/services/booking-service \
         --destination=$IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA \
