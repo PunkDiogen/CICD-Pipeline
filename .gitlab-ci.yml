@@ -35,7 +35,7 @@ build_booking:
       - /kaniko/executor
         --dockerfile="src/services/booking-service/Dockerfile"
         --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
-        --destination="$REGISTRY/$IMAGE_NAME"
+        --destination="$IMAGE_NAME"
         --cache=true
         --cache-repo="$USER/kaniko-cache"
 
