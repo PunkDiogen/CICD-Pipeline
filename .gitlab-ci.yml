@@ -3,51 +3,17 @@ stages:
 
 variables:
  DOCKER_CONFIG: /kaniko/.docker
- REGISTRY: $CI_REGISTRY
+ REGISTRY: "https://index.docker.io/v1/"
+ USER: "punkdiogen"
+ PASSWORD: "dckr_pat_TbSm6n9tHnwKxJMXfMYyEDJ99a0"
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
- USER: $CI_REGISTRY_USER
- PASSWORD: $CI_REGISTRY_PASSWORD
-
-check_project_settings:
-  stage: .pre
-  script:
-    - |
-      echo "=== Project Settings Check ==="
-      echo "Project URL: $CI_PROJECT_URL"
-      echo "Project ID: $CI_PROJECT_ID"
-      echo "Registry enabled: нужно проверить вручную в GitLab"
-      echo "1. Зайдите в Settings → General → Visibility, project features, permissions"
-      echo "2. Убедитесь что 'Container Registry' включен"
-      echo "3. Проверьте Settings → CI/CD → Token Access"
-      echo "=============================="
-
-test_registry_direct:
-  stage: .pre
-  image: curlimages/curl:latest
-  script:
-    - |
-      echo "=== Direct Registry Test ==="
-      
-      # 1. Проверяем доступен ли registry
-      echo "1. Testing registry connectivity..."
-      curl -I "https://$CI_REGISTRY/v2/" || echo "Registry not reachable"
-      
-      # 2. Пробуем получить catalog (список репозиториев)
-      echo -e "\n2. Trying to get catalog..."
-      curl -H "Authorization: Basic $(echo -n "gitlab-ci-token:$CI_JOB_TOKEN" | base64)" \
-        "https://$CI_REGISTRY/v2/_catalog" || echo "Catalog access denied"
-      
-      # 3. Пробуем создать репозиторий через API
-      echo -e "\n3. Testing repository creation..."
-      curl -X POST \
-        -H "Authorization: Basic $(echo -n "gitlab-ci-token:$CI_JOB_TOKEN" | base64)" \
-        "https://$CI_REGISTRY/v2/$CI_PROJECT_PATH_SLUG/test-repo/blobs/uploads/" || echo "Repository creation failed"
-
+    
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${USER}:${PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
     - cat /kaniko/.docker/config.json
+    
 .build_templates: &build_templates
   stage: build
   image:
@@ -62,13 +28,15 @@ build_booking:
   <<: *build_templates
   variables:
     SERVICE_NAME: "booking"
-    IMAGE_NAME: $IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA
+    IMAGE_TAG: "v1"
+    IMAGE_NAME: $USER/$SERVICE_NAME:$IMAGE_TAG
   script:
-      - /kaniko/executor \
-        --dockerfile="src/services/booking-service/Dockerfile" \
-        --context="dir://$CI_PROJECT_DIR/src/services/booking-service" \
-        --destination="$IMAGE_NAME" \
-        --cache=true \
-        --cache-repo="$IMAGE/cache"
+
+      -/kaniko/executor
+        --dockerfile="src/services/booking-service/Dockerfile"
+        --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
+        --destination="$REGISTRY/$IMAGE_NAME"
+        --cache=true
+        --cache-repo="$USER/kaniko-cache"
 
 
