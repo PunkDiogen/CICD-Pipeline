@@ -6,7 +6,7 @@ variables:
  REGISTRY: $CI_REGISTRY
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
  USER: $CI_REGISTRY_USER
- PASSWORD: $CI_REGISTRY_PASSWORD
+ PASSWORD: "GR1348941aNazudoG2P5JeSaSvUe7"
     
 .before_script: &before_script
   before_script:
@@ -29,16 +29,7 @@ build_booking:
     SERVICE_NAME: "booking"
     IMAGE_NAME: $IMAGE/$SERVICE_NAME:$CI_COMMIT_SHORT_SHA
   script:
-    - |
-      echo "=== Debug Info ==="
-      echo "REGISTRY: $REGISTRY"
-      echo "IMAGE: $IMAGE"
-      echo "IMAGE_NAME: $IMAGE_NAME"
-      echo "CI_PROJECT_PATH_SLUG: $CI_PROJECT_PATH_SLUG"
-      echo "CI_COMMIT_SHORT_SHA: $CI_COMMIT_SHORT_SHA"
-      echo "=================="
-
-      /kaniko/executor \
+      - /kaniko/executor \
         --dockerfile="src/services/booking-service/Dockerfile" \
         --context="dir://$CI_PROJECT_DIR/src/services/booking-service" \
         --destination="$IMAGE_NAME" \
