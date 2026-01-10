@@ -12,6 +12,7 @@ variables:
   before_script:
     - mkdir -p /kaniko/.docker
     - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${USER}:${PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+    - cat /kaniko/.docker/config.json
 .build_templates: &build_templates
   stage: build
   image:
