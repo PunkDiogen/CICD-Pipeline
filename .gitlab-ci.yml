@@ -42,4 +42,50 @@ build_booking:
     CONTEXT: "src/services/booking-service"
   <<: *build_image
 
+build_gateway:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "gateway"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
 
+build_hotel:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "hotel"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
+
+  build_loyalty:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "loyalty"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
+
+  build_payment:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "payment"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
+
+  build_report:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "report"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
+
+  build_session:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "session"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
