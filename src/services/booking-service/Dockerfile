@@ -1,15 +1,18 @@
-FROM eclipse-temurin:11-jdk-alpine AS build
+FROM maven:3.8.6-openjdk-11 AS build
 
 WORKDIR /app
 
 RUN apk add --no-cache maven
 
 COPY pom.xml ./
+
+RUN mvn dependency:go-offline -B
+
 COPY src/ src/
 
 RUN mvn package -DskipTests
 
-FROM eclipse-temurin:11-jdk-alpine AS runtime
+FROM bellsoft/liberica-openjdk-alpine:11 AS runtime
 
 WORKDIR /app
 
