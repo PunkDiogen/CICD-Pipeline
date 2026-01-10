@@ -7,6 +7,7 @@ variables:
  USER: "punkdiogen"
  PASSWORD: "dckr_pat_TbSm6n9tHnwKxJMXfMYyEDJ99a0"
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
+ IMAGE_TAG: "v2"
     
 .before_script: &before_script
   before_script:
@@ -24,19 +25,21 @@ variables:
     when: always
   <<: *before_script
 
+.script: &build_image
+  script:
+      - /kaniko/executor
+        --dockerfile="$CONTEXT/Dockerfile"
+        --context="dir://$CI_PROJECT_DIR/$CONTEXT"
+        --destination="$IMAGE_NAME"
+        --cache=true
+        --cache-repo="$USER/kaniko-cache"
+
 build_booking:
   <<: *build_templates
   variables:
     SERVICE_NAME: "booking"
-    IMAGE_TAG: "v1"
-    IMAGE_NAME: $USER/$SERVICE_NAME:$IMAGE_TAG
-  script:
-
-      - /kaniko/executor
-        --dockerfile="src/services/booking-service/Dockerfile"
-        --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
-        --destination="$IMAGE_NAME"
-        --cache=true
-        --cache-repo="$USER/kaniko-cache"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
 
 
