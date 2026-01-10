@@ -1,18 +1,16 @@
-FROM openjdk:8-jdk-alpine AS build
+FROM maven:3.8.6-openjdk-11 AS build
 
 WORKDIR /app
 
-COPY .mvn/ .mvn/
-COPY mvnw ./ 
 COPY pom.xml ./
 
-RUN ./mvnw dependency:go-offline
+RUN .mvn dependency:go-offline
 
 COPY src/ src/
 
-RUN ./mvnw package -DskipTests
+RUN mvn package -DskipTests
 
-FROM openjdk:8-jdk-alpine AS runtime
+FROM bellsoft/liberica-openjdk-alpine AS runtime
 
 WORKDIR /app
 
