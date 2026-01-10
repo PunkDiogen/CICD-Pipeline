@@ -20,7 +20,29 @@ check_project_settings:
       echo "2. Убедитесь что 'Container Registry' включен"
       echo "3. Проверьте Settings → CI/CD → Token Access"
       echo "=============================="
-    
+
+test_registry_direct:
+  stage: .pre
+  image: curlimages/curl:latest
+  script:
+    - |
+      echo "=== Direct Registry Test ==="
+      
+      # 1. Проверяем доступен ли registry
+      echo "1. Testing registry connectivity..."
+      curl -I "https://$CI_REGISTRY/v2/" || echo "Registry not reachable"
+      
+      # 2. Пробуем получить catalog (список репозиториев)
+      echo -e "\n2. Trying to get catalog..."
+      curl -H "Authorization: Basic $(echo -n "gitlab-ci-token:$CI_JOB_TOKEN" | base64)" \
+        "https://$CI_REGISTRY/v2/_catalog" || echo "Catalog access denied"
+      
+      # 3. Пробуем создать репозиторий через API
+      echo -e "\n3. Testing repository creation..."
+      curl -X POST \
+        -H "Authorization: Basic $(echo -n "gitlab-ci-token:$CI_JOB_TOKEN" | base64)" \
+        "https://$CI_REGISTRY/v2/$CI_PROJECT_PATH_SLUG/test-repo/blobs/uploads/" || echo "Repository creation failed"
+
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
