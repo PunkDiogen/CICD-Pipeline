@@ -11,8 +11,22 @@ variables:
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
-    - echo "{\"auths\":{\"$REGISTRY\":{\"auth\":\"$(echo -n ${USER}:${PASSWORD} | base64)\"}}}" > /kaniko/.docker/config.json
+    - |
+      # ПРАВИЛЬНЫЙ формат для GitLab с JWT
+      cat > /kaniko/.docker/config.json << EOF
+      {
+        "auths": {
+          "$CI_REGISTRY": {
+            "username": "gitlab-ci-token",
+            "password": "$CI_JOB_TOKEN"
+          }
+        }
+      }
+      EOF
+    - echo "=== Docker Config ==="
     - cat /kaniko/.docker/config.json
+    - echo "===================="
+    
 .build_templates: &build_templates
   stage: build
   image:
