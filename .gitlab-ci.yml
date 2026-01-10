@@ -38,11 +38,11 @@ build_booking:
       echo "CI_COMMIT_SHORT_SHA: $CI_COMMIT_SHORT_SHA"
       echo "=================="
 
-      /kaniko/executor
-        --dockerfile="src/services/booking-service/Dockerfile"
-        --context="dir://$CI_PROJECT_DIR/src/services/booking-service"
-        --destination="$IMAGE_NAME"
-        --cache=true
+      /kaniko/executor \
+        --dockerfile="src/services/booking-service/Dockerfile" \
+        --context="dir://$CI_PROJECT_DIR/src/services/booking-service" \
+        --destination="$IMAGE_NAME" \
+        --cache=true \
         --cache-repo="$IMAGE/cache"
 
 
