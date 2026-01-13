@@ -132,6 +132,7 @@ unit_test_booking_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/booking-service"
+    POSTGRES_DB: "reservations_db"
   script:
     - cd "$CONTEXT"
     - mvn test
@@ -154,6 +155,7 @@ unit_test_hotel_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/hotel-service"
+    POSTGRES_DB: "hotels_db"
   script:
     - cd "$CONTEXT"
     - mvn test
@@ -165,6 +167,7 @@ unit_test_loyalty_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/loyalty-service"
+    POSTGRES_DB: "balances_db"
   script:
     - cd "$CONTEXT"
     - mvn test
@@ -176,6 +179,7 @@ unit_test_payment_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/payment-service"
+    POSTGRES_DB: "payment_db"
   script:
     - cd "$CONTEXT"
     - mvn test
@@ -187,6 +191,7 @@ unit_test_report_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/report-service"
+    POSTGRES_DB: "statistics_db"
   script:
     - cd "$CONTEXT"
     - mvn test
@@ -198,6 +203,7 @@ unit_test_session_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/session-service"
+    POSTGRES_DB: "hotels_db"
   script:
     - cd "$CONTEXT"
     - mvn test
