@@ -1,7 +1,8 @@
 stages:
   - build
   - test
-
+  
+#=========VAR============================
 variables:
  DOCKER_CONFIG: /kaniko/.docker
  REGISTRY: "https://index.docker.io/v1/"
@@ -31,7 +32,9 @@ variables:
  RABBIT_MQ_PASSWORD: "guest"
  RABBIT_MQ_QUEUE_NAME: "messagequeue"
  RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
+
 #=========TEMPLATES======================
+
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
@@ -66,8 +69,9 @@ variables:
       alias: db
     - name: rabbitmq:3-management-alpine
       alias: rabbitmq 
-      
+
 #==============BUILD=====================
+
 build_booking:
   <<: *build_templates
   variables:
@@ -143,6 +147,65 @@ unit_test_hotel_service:
   variables:
     CONTEXT: "src/services/hotel-service"
     POSTGRES_DB: "hotels_db"
+  script:
+    - cd "$CONTEXT"
+    - mvn test
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
+
+unit_test_loyalty_service:
+  <<: *unit_test
+  variables:
+    CONTEXT: "src/services/loyalty-service"
+    POSTGRES_DB: "balances_db"
+  script:
+    - cd "$CONTEXT"
+    - mvn test
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
+
+unit_test_payment_service:
+  <<: *unit_test
+  variables:
+    CONTEXT: "src/services/payment-service"
+    POSTGRES_DB: "payments_db"
+  script:
+    - cd "$CONTEXT"
+    - mvn test
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
+
+unit_test_report_service:
+  <<: *unit_test
+  variables:
+    CONTEXT: "src/services/report-service"
+    POSTGRES_DB: "statistics_db"
+  script:
+    - cd "$CONTEXT"
+    - mvn test
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
+
+unit_test_session_service:
+  <<: *unit_test
+  variables:
+    CONTEXT: "src/services/session-service"
+    POSTGRES_DB: "hotels_db"
+  script:
+    - cd "$CONTEXT"
+    - mvn test
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
+
+unit_test_gateway_service:
+  <<: *unit_test
+  variables:
+    CONTEXT: "src/services/gateway-service"
   script:
     - cd "$CONTEXT"
     - mvn test
