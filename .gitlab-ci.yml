@@ -15,7 +15,13 @@ variables:
  PAYMENT_SERVICE_PORT: "9998"
  LOYALTY_SERVICE_HOST: "localhost"
  LOYALTY_SERVICE_PORT: "9999"
-    
+ SESSION_SERVICE_HOST: "localhost"
+ SESSION_SERVICE_PORT: "9995"
+ BOOKING_SERVICE_HOST: "localhost"
+ BOOKING_SERVICE_PORT: "9996"
+ REPORT_SERVICE_HOST: "localhost"
+ REPORT_SERVICE_PORT: "9994"
+#=========TEMPLATES======================
 .before_script: &before_script
   before_script:
     - mkdir -p /kaniko/.docker
@@ -41,65 +47,10 @@ variables:
         --cache=true
         --cache-repo="$USER/kaniko-cache"
 
-build_booking:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "booking"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-build_gateway:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "gateway"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-build_hotel:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "hotel"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-build_loyalty:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "loyalty"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-build_payment:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "payment"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-build_report:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "report"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-build_session:
-  <<: *build_templates
-  variables:
-    SERVICE_NAME: "session"
-    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
-    CONTEXT: "src/services/booking-service"
-  <<: *build_image
-
-test_booking:
+.unit_test: &unit_test
   stage: test
-  image: maven:3.8.6-openjdk-11
+  image: 
+    name: maven:3.8.6-openjdk-11
   services:
     - name: postgres:15-alpine
       alias: db
@@ -118,8 +69,102 @@ test_booking:
     RABBIT_MQ_QUEUE_NAME: "messagequeue"
     RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
   script:
-    - cd src/services/booking-service
+    - cd $CONTEXT
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
+
+#==============BUILD=====================
+build_booking:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "booking"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/booking-service"
+  <<: *build_image
+
+build_gateway:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "gateway"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/gateway-service"
+  <<: *build_image
+
+build_hotel:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "hotel"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/hotel-service"
+  <<: *build_image
+
+build_loyalty:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "loyalty"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/loyalty-service"
+  <<: *build_image
+
+build_payment:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "payment"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/payment-service"
+  <<: *build_image
+
+build_report:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "report"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/report-service"
+  <<: *build_image
+
+build_session:
+  <<: *build_templates
+  variables:
+    SERVICE_NAME: "session"
+    IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
+    CONTEXT: "src/services/session-service"
+  <<: *build_image
+
+#============UNIT TESTS==================
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/booking-service"
+  <<: *unit_test
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/gateway-service"
+  <<: *unit_test
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/hotel-service"
+  <<: *unit_test
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/loyalty-service"
+  <<: *unit_test
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/payment-service"
+  <<: *unit_test
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/report-service"
+  <<: *unit_test
+
+unit_test_booking_service:
+  variables:
+    CONTEXT: "src/services/session-service"
+  <<: *unit_test
