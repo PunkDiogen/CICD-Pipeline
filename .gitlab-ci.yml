@@ -57,6 +57,7 @@ variables:
     - name: rabbitmq:3-management-alpine
       alias: rabbitmq 
   variables:
+    CONTEXT: ""
     POSTGRES_HOST: "db"
     POSTGRES_PORT: "5432"
     POSTGRES_USER : "postgres"
@@ -142,37 +143,31 @@ unit_test_booking_service:
   
 
 unit_test_gateway_service:
-  stage: test
   variables:
     CONTEXT: "src/services/gateway-service"
   <<: *unit_test
 
 unit_test_hotel_service:
-  stage: test
   variables:
     CONTEXT: "src/services/hotel-service"
   <<: *unit_test
 
 unit_test_loyalty_service:
-  stage: test
   variables:
     CONTEXT: "src/services/loyalty-service"
   <<: *unit_test
 
 unit_test_payment_service:
-  stage: test
   variables:
     CONTEXT: "src/services/payment-service"
   <<: *unit_test
 
 unit_test_report_service:
-  stage: test
   variables:
     CONTEXT: "src/services/report-service"
   <<: *unit_test
 
 unit_test_session_service:
-  stage: test
   variables:
     CONTEXT: "src/services/session-service"
   <<: *unit_test
