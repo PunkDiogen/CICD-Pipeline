@@ -1,5 +1,6 @@
 stages:
   - build
+  - test
 
 variables:
  DOCKER_CONFIG: /kaniko/.docker
@@ -89,3 +90,9 @@ build_session:
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/booking-service"
   <<: *build_image
+
+test_booking:
+  stage: test
+  script:
+    - cd src/services/booking-service
+    - mvn test
