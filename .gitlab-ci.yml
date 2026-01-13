@@ -61,13 +61,13 @@ variables:
     POSTGRES_PORT: "5432"
     POSTGRES_USER : "postgres"
     POSTGRES_PASSWORD: "postgres"
+    POSTGRES_DB: "reservations_db"
     RABBIT_MQ_HOST: "rabbitmq"
     RABBIT_MQ_PORT: "5672"
     RABBIT_MQ_USER: "guest"
     RABBIT_MQ_PASSWORD: "guest"
     RABBIT_MQ_QUEUE_NAME: "messagequeue"
     RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
-  
 
 #==============BUILD=====================
 build_booking:
@@ -132,7 +132,6 @@ unit_test_booking_service:
   <<: *unit_test
   variables:
     CONTEXT: "src/services/booking-service"
-    POSTGRES_DB: "reservations_db"
   script:
     - cd "$CONTEXT"
     - mvn test
