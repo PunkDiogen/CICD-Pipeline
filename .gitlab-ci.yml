@@ -137,9 +137,9 @@ build_session:
 unit_test_booking_service:
   variables:
     DIR: "src/services/booking-service"
+  <<: *unit_test
   script:
     - echo "$DIR"
-  <<: *unit_test
   
 
 unit_test_gateway_service:
