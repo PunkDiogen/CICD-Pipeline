@@ -67,6 +67,7 @@ variables:
     RABBIT_MQ_PASSWORD: "guest"
     RABBIT_MQ_QUEUE_NAME: "messagequeue"
     RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
+  
 
 #==============BUILD=====================
 build_booking:
