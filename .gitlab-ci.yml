@@ -158,7 +158,7 @@ unit_test_booking_service:
     RABBIT_MQ_QUEUE_NAME: "messagequeue"
     RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
   script:
-    - cd $CONTEXT
+    - cd src/services/booking-service
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
