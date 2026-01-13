@@ -69,7 +69,6 @@ variables:
     RABBIT_MQ_QUEUE_NAME: "messagequeue"
     RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
   script:
-    - echo "$DIR"
     - cd $DIR
     - mvn test
   rules:
@@ -138,6 +137,8 @@ build_session:
 unit_test_booking_service:
   variables:
     DIR: "src/services/booking-service"
+  script:
+    - echo "$DIR"
   <<: *unit_test
   
 
