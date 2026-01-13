@@ -135,6 +135,7 @@ build_session:
 #============UNIT TESTS==================
 
 unit_test_booking_service:
+  stage: test
   variables:
     DIR: "src/services/booking-service"
   <<: *unit_test
