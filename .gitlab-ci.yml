@@ -69,7 +69,7 @@ variables:
     RABBIT_MQ_QUEUE_NAME: "messagequeue"
     RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
   script:
-    - cd $DIR
+    - cd "$CONTEXT"
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
@@ -137,38 +137,42 @@ build_session:
 unit_test_booking_service:
   stage: test
   variables:
-    DIR: "src/services/booking-service"
+    CONTEXT: "src/services/booking-service"
   <<: *unit_test
-  script:
-    - echo "$DIR"
   
 
 unit_test_gateway_service:
+  stage: test
   variables:
-    DIR: "src/services/gateway-service"
+    CONTEXT: "src/services/gateway-service"
   <<: *unit_test
 
 unit_test_hotel_service:
+  stage: test
   variables:
     CONTEXT: "src/services/hotel-service"
   <<: *unit_test
 
 unit_test_loyalty_service:
+  stage: test
   variables:
-    DIR: "src/services/loyalty-service"
+    CONTEXT: "src/services/loyalty-service"
   <<: *unit_test
 
 unit_test_payment_service:
+  stage: test
   variables:
-    DIR: "src/services/payment-service"
+    CONTEXT: "src/services/payment-service"
   <<: *unit_test
 
 unit_test_report_service:
+  stage: test
   variables:
-    DIR: "src/services/report-service"
+    CONTEXT: "src/services/report-service"
   <<: *unit_test
 
 unit_test_session_service:
+  stage: test
   variables:
-    DIR: "src/services/session-service"
+    CONTEXT: "src/services/session-service"
   <<: *unit_test
