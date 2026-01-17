@@ -11,7 +11,7 @@ postman_test:
     - newman run src/application_tests.postman_collection.json
       --env-var API_HOST=gateway-svc.821259.svc.cluster.local
       --env-var GATEWAY_PORT=8087
-      #--env-var USERS_PORT=8081
+      --env-var USERS_PORT=8087
 
 
   # stage: test
