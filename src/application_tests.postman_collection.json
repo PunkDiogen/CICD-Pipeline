@@ -248,17 +248,7 @@
 			"value": "",
 			"type": "default"
 		},
-	
-		{
-			"key": "USERS_PORT",
-			"value": "80",
-			"type": "default"
-		},
-		{
-			"key": "GATEWAY_PORT",
-			"value": "80",
-			"type": "default"
-		},
+		
 		{
 			"key": "HOTEL_UID",
 			"value": "9d05ba36-bf8d-11eb-8529-0242ac130003",

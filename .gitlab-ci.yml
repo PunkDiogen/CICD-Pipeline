@@ -10,6 +10,8 @@ postman_test:
   script:
     - newman run src/application_tests.postman_collection.json
       --env-var API_HOST=gateway-svc.821259.svc.cluster.local
+      --env-var GATEWAY_PORT=8087
+      --env-var USERS_PORT=8081
 
 
   # stage: test
