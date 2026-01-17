@@ -7,7 +7,7 @@ creatre_namespace_and_deploy_services:
   stage: depoloy_test
   image: alpine/helm:3.12.0
   script:
-    - helm install test_deploy src/booking_service/booking_service-0.1.0.tgz
+    - helm install test-deploy src/booking_service/booking_service-0.1.0.tgz
       --namespace="$CI_PIPELINE_ID"
       --create-namespace
       --set secrets.postgres.user="punkdiogen"
