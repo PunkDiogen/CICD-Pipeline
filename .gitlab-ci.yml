@@ -9,3 +9,27 @@ postman_test:
   image: postman/newman:alpine
   script:
     - newman run src/application_tests.postman_collection.json
+      --env-var API-HOST=gateway-svc.821259.local
+      --env-var 
+
+
+
+  # stage: test
+  # image: docker.io/postman/newman
+  # needs:
+  #   - job: deploy-test
+  # when: delayed
+  # start_in: 2 minutes
+  # script:
+  #   - newman run build/application_tests.postman_collection.json 
+  #     --env-var GATEWAY_HOST=do13-test-gateway-service-svc.do13-test-${CI_PIPELINE_ID}.svc 
+  #     --env-var USERS_HOST=do13-test-session-service-svc.do13-test-${CI_PIPELINE_ID}.svc 
+  #     --delay-request=1000 -r cli,junit 
+  #     --reporter-junit-export ./report.xml
+  # artifacts:
+  #   when: always
+  #   paths:
+  #     - report.xml
+  #   reports:
+  #     junit: report.xml
+  #   expire_in: 10 days
