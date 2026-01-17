@@ -248,11 +248,7 @@
 			"value": "",
 			"type": "default"
 		},
-		{
-			"key": "API_HOST",
-			"value": "192.168.56.13",
-			"type": "default"
-		},
+	
 		{
 			"key": "USERS_PORT",
 			"value": "80",
