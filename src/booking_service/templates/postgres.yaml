@@ -44,7 +44,7 @@ spec:
       volumes:
         - name: "init-script"
           configMap:
-            name: "postgres-init"
+            name: "{{ .Release.Name }}-config"
 ---
 apiVersion: v1
 kind: Service
