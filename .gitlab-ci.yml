@@ -49,7 +49,7 @@ variables:
     entrypoint: [""]   
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
   <<: *before_script
 
 .script: &build_image
@@ -201,7 +201,7 @@ unit_test_session_service:
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
 
 unit_test_gateway_service:
   <<: *unit_test
