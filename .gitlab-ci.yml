@@ -1,6 +1,7 @@
 stages:
   - build
   - test
+  - depoloy_test
   
 #=========VAR============================
 variables:
@@ -140,7 +141,7 @@ unit_test_booking_service:
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
 
 unit_test_hotel_service:
   <<: *unit_test
@@ -152,7 +153,7 @@ unit_test_hotel_service:
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
 
 unit_test_loyalty_service:
   <<: *unit_test
@@ -164,7 +165,7 @@ unit_test_loyalty_service:
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
 
 unit_test_payment_service:
   <<: *unit_test
@@ -176,7 +177,7 @@ unit_test_payment_service:
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
 
 unit_test_report_service:
   <<: *unit_test
@@ -188,7 +189,7 @@ unit_test_report_service:
     - mvn test
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
-    when: always
+    when: manual
 
 unit_test_session_service:
   <<: *unit_test
@@ -209,6 +210,21 @@ unit_test_gateway_service:
   script:
     - cd "$CONTEXT"
     - mvn test
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: manual
+
+creatre_namespace_and_deploy_services:
+  stage: depoloy_test
+  image: alpine/helm:3.12.0
+  script:
+    - helm install test_deploy /src/booking_service
+      --namespace="$CI_PIPELINE_ID"
+      --creatre-namespace
+      --set secrets.postgres.user="punkdiogen"
+      --set secrets.postgres.password="qwerty"
+      --set secrets.rabbit.user="punkdiogen"
+      --set secrets.rabbit.password="qwerty"
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always

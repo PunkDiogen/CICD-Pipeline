@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-postgres"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "postgres"
+
+  template:
+    metadata:
+      labels:
+        app: "postgres"
+
+    spec:
+      containers:
+        - name: "postgres"
+          image: "{{ .Values.postgres.image }}:{{ .Values.postgres.tag }}"
+          ports:
+            - containerPort: {{ .Values.postgres.port }}
+          env:
+          - name: "POSTGRES_USER"
+            valueFrom:
+              secretKeyRef:
+                  name: {{ .Release.Name }}-secret
+                  key: "POSTGRES_USER"
+            
+          - name: "POSTGRES_PASSWORD"
+            valueFrom:
+              secretKeyRef:
+                  name: {{ .Release.Name }}-secret
+                  key: "POSTGRES_PASSWORD"
+
+          - name: "POSTGRES_DB"
+            value: "postgres_db"
+
+          volumeMounts:
+            - name: "init-script"
+              mountPath: /docker-entrypoint-initdb.d/ 
+            - name: "pvc"
+              mountPath: "/var/lib/postgresql/data"
+              subPath: "postgres-data"
+
+    
+      volumes:
+        - name: "init-script"
+          configMap:
+            name: "postgres-init"
+        - name: "pvc"
+          persistentVolumeClaim:
+            claimName: longhorn-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "postgres-svc"
+
+spec:
+  selector:
+    app: "postgres"
+
+  ports:
+    - port: 5432
+      targetPort: 5432
