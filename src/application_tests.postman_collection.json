@@ -31,9 +31,9 @@
 					}
 				],
 				"url": {
-					"raw": "{{API_HOST}}:{{USERS_PORT}}/api/v1/auth/authorize",
+					"raw": "{{USER_HOST}}:{{USERS_PORT}}/api/v1/auth/authorize",
 					"host": [
-						"{{API_HOST}}"
+						"{{USER_HOST}}"
 					],
 					"port": "{{USERS_PORT}}",
 					"path": [
@@ -71,9 +71,9 @@
 					}
 				],
 				"url": {
-					"raw": "{{API_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/hotels",
+					"raw": "{{GATEWAY_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/hotels",
 					"host": [
-						"{{API_HOST}}"
+						"{{GATEWAY_HOST}}"
 					],
 					"port": "{{GATEWAY_PORT}}",
 					"path": [
@@ -111,9 +111,9 @@
 					}
 				],
 				"url": {
-					"raw": "{{API_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/hotels/{{HOTEL_UID}}",
+					"raw": "{{GATEWAY_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/hotels",
 					"host": [
-						"{{API_HOST}}"
+						"{{GATEWAY_HOST}}"
 					],
 					"port": "{{GATEWAY_PORT}}",
 					"path": [
@@ -161,9 +161,9 @@
 					}
 				},
 				"url": {
-					"raw": "{{API_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/booking",
+					"raw": "{{USER_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/booking",
 					"host": [
-						"{{API_HOST}}"
+						"{{USER_HOST}}"
 					],
 					"port": "{{GATEWAY_PORT}}",
 					"path": [
@@ -201,9 +201,9 @@
 					}
 				],
 				"url": {
-					"raw": "{{API_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/loyalty",
+					"raw": "{{USER_HOST}}:{{GATEWAY_PORT}}/api/v1/gateway/loyalty",
 					"host": [
-						"{{API_HOST}}"
+						"{{USER_HOST}}"
 					],
 					"port": "{{GATEWAY_PORT}}",
 					"path": [
