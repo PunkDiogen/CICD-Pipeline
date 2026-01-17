@@ -1,7 +1,8 @@
 stages:
   - build
-  - test
+  - uni_test
   - depoloy_test
+  - postman_test
   
 #=========VAR============================
 variables:
@@ -62,7 +63,7 @@ variables:
         --cache-repo="$USER/kaniko-cache"
 
 .unit_test: &unit_test
-  stage: test
+  stage: uni_test
   image: 
     name: maven:3.8.6-openjdk-11
   services:
@@ -214,14 +215,27 @@ unit_test_gateway_service:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
 
-creatre_namespace_and_deploy_services:
+#=========POSTMAN_TEST=================
+
+create_namespace_and_deploy_services:
   stage: depoloy_test
   image: alpine/helm:3.12.0
   script:
-    - helm install test_deploy /src/booking_service
+    - helm install test-deploy src/booking_service/booking_service-0.1.0.tgz
       --namespace="$CI_PIPELINE_ID"
-      --creatre-namespace
+      --create-namespace
       --set secrets.postgres.user="punkdiogen"
       --set secrets.postgres.password="qwerty"
       --set secrets.rabbit.user="punkdiogen"
-      --set secrets.rabbit.password="qwerty"
+      --set secrets.rabbit.password="qwerty""
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: always
+
+postman_test:
+  stage: postman_test
+  image: postman/newman:alpine
+  needs:
+    - job: create_namespace_and_deploy_services
+  script:
+    - newman run src/application_tests.postman_collection.json

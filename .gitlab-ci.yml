@@ -1,16 +1,13 @@
 stages:
   - build
-  - test
+  - uni_test
   - depoloy_test
+  - postman_test
 
-creatre_namespace_and_deploy_services:
-  stage: depoloy_test
-  image: alpine/helm:3.12.0
+postman_test:
+  stage: postman_test
+  image: postman/newman:alpine
+  needs:
+    - job: create_namespace_and_deploy_services
   script:
-    - helm install test-deploy src/booking_service/booking_service-0.1.0.tgz
-      --namespace="$CI_PIPELINE_ID"
-      --create-namespace
-      --set secrets.postgres.user="punkdiogen"
-      --set secrets.postgres.password="qwerty"
-      --set secrets.rabbit.user="punkdiogen"
-      --set secrets.rabbit.password="qwerty"
+    - newman run src/application_tests.postman_collection.json
