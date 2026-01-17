@@ -7,7 +7,5 @@ stages:
 postman_test:
   stage: postman_test
   image: postman/newman:alpine
-  needs:
-    - job: create_namespace_and_deploy_services
   script:
     - newman run src/application_tests.postman_collection.json
