@@ -9,7 +9,7 @@ postman_test:
   image: postman/newman:alpine
   script:
     - newman run src/application_tests.postman_collection.json
-      --env-var API_HOST=gateway-svc.821259.cluster.local
+      --env-var API_HOST=gateway-svc.821259.svc.cluster.local
 
 
   # stage: test
