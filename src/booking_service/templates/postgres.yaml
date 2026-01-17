@@ -44,7 +44,7 @@ spec:
       volumes:
         - name: "init-script"
           configMap:
-            name: "{{ .Release.Name }}-config"
+            name: "{{ .Release.Name }}-db-config"
 ---
 apiVersion: v1
 kind: Service
