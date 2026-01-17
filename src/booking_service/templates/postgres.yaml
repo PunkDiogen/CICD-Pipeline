@@ -39,18 +39,12 @@ spec:
           volumeMounts:
             - name: "init-script"
               mountPath: /docker-entrypoint-initdb.d/ 
-            - name: "pvc"
-              mountPath: "/var/lib/postgresql/data"
-              subPath: "postgres-data"
 
     
       volumes:
         - name: "init-script"
           configMap:
             name: "postgres-init"
-        - name: "pvc"
-          persistentVolumeClaim:
-            claimName: longhorn-pvc
 ---
 apiVersion: v1
 kind: Service
