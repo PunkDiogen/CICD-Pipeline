@@ -15,3 +15,11 @@ rules:
       - "deployments"
       - "namespaces"
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+
+  - apiGroups: ["apps"]
+    resources: 
+      - "deployments"
+      - "statefulsets"
+      - "daemonsets"
+      - "replicasets"
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
