@@ -9,7 +9,7 @@ creatre_namespace_and_deploy_services:
   script:
     - helm install test_deploy /src/booking_service
       --namespace="$CI_PIPELINE_ID"
-      --creatre-namespace
+      --create-namespace
       --set secrets.postgres.user="punkdiogen"
       --set secrets.postgres.password="qwerty"
       --set secrets.rabbit.user="punkdiogen"
