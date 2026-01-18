@@ -238,7 +238,7 @@ postman_test:
   stage: postman_test
   image: postman/newman:alpine
   needs:
-    -job: create_namespace_and_deploy_services
+    - job: create_namespace_and_deploy_services
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: delayed
