@@ -229,7 +229,7 @@ create_namespace_and_deploy_services:
       --set secrets.postgres.user="punkdiogen"
       --set secrets.postgres.password="qwerty"
       --set secrets.rabbit.user="punkdiogen"
-      --set secrets.rabbit.password="qwerty""
+      --set secrets.rabbit.password="qwerty"
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
