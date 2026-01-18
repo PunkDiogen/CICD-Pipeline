@@ -6,10 +6,10 @@ spec:
   ingressClassName: nginx
   tls:
   - hosts:
-      - "*.192.168.56.10.nip.io"
+      - "*.192.168.56.13.nip.io"
     secretName: wildcard-tls
   rules:
-  - host: "gateway.192.168.56.10.nip.io"
+  - host: "gateway.192.168.56.13.nip.io"
     http:
       paths:
       - path: /
@@ -20,7 +20,7 @@ spec:
             port:
               number: 8087
 
-  - host: "auth.192.168.56.10.nip.io"
+  - host: "auth.192.168.56.13.nip.io"
     http:
       paths:
       - path: /

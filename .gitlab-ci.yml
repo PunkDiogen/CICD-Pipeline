@@ -153,7 +153,7 @@ unit_test_hotel_service:
     POSTGRES_DB: "hotels_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -165,7 +165,7 @@ unit_test_loyalty_service:
     POSTGRES_DB: "balances_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -177,7 +177,7 @@ unit_test_payment_service:
     POSTGRES_DB: "payments_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -189,7 +189,7 @@ unit_test_report_service:
     POSTGRES_DB: "statistics_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -201,7 +201,7 @@ unit_test_session_service:
     POSTGRES_DB: "hotels_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always

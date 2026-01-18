@@ -2,18 +2,23 @@ replicaCount: 1
 
 session:
   image: punkdiogen/session-service
+  tag: v2.0.1
 
 hotel:
   image: punkdiogen/hotel-service
+  tag: v2.0.1
 
 payment:
   image: punkdiogen/payment-service
+  tag: v2.0.1
 
 loyalty:
   image: punkdiogen/loyalty-service
+  tag: v2.0.1
 
 report:
   image: punkdiogen/report-service
+  tag: v2.0.1
 
 booking:
   image: punkdiogen/booking-service
@@ -21,6 +26,7 @@ booking:
 
 gateway:
   image: punkdiogen/gateway-service
+  tag: v2.0.1
   replicaCount: 2
 
 postgres:
@@ -42,7 +48,7 @@ secrets:
     user: ""
     password: ""
 
-  apllication_properties:
+  application_properties:
     privateKey: | 
       MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC9Q1hl6ossCg5T
       r43IW0px2Wz0tDOKRHncreZcew3G+63QuXrLSb5BRh24q0ej4W+Wj8/6RR6vwG1h

@@ -47,7 +47,7 @@ spec:
       volumes:
         - name: "init-script"
           configMap:
-            name: "postgres-init"
+            name: "{{ .Release.Name }}-db-config"
         - name: "pvc"
           persistentVolumeClaim:
             claimName: longhorn-pvc
