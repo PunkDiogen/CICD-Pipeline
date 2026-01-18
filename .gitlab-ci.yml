@@ -245,10 +245,17 @@ postman_test:
     start_in: 3 minutes
   script:
     - newman run src/application_tests.postman_collection.json
-      --env-var GATEWAY_HOST=gateway-svc.test_deploy_$CI_PIPELINE_ID.svc.cluster.local
-      --env-var USER_HOST=session-svc.test_deploy_$CI_PIPELINE_ID.svc.cluster.local
+      --env-var GATEWAY_HOST=gateway-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
+      --env-var USER_HOST=session-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
       --env-var GATEWAY_PORT=8087
       --env-var USERS_PORT=8081
+      --reporter-junit-export ./report.xml
+  artifacts:
+    paths:
+      - report.xml
+    reports:
+      junit: report.xml
+    expire_in: 10 days
 
 uninstal_test_deploy_and_namespace:
   stage: uninstal_test
@@ -258,4 +265,4 @@ uninstal_test_deploy_and_namespace:
     when: manual
   script:
     - helm uninstall test-deploy --keep-history
-    - kubectl delete namespace test_deploy_$CI_PIPELINE_ID
+    - kubectl delete namespace test-deploy-$CI_PIPELINE_ID
