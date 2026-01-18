@@ -249,7 +249,8 @@ postman_test:
       --env-var USER_HOST=session-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
       --env-var GATEWAY_PORT=8087
       --env-var USERS_PORT=8081
-      --reporter-junit-export "$CI_PROJECT_DIR/report.xml"
+      -r cli,junit
+      --reporter-junit-export ./report.xml
   artifacts:
     paths:
       - report.xml
