@@ -249,7 +249,7 @@ postman_test:
       --env-var USER_HOST=session-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
       --env-var GATEWAY_PORT=8087
       --env-var USERS_PORT=8081
-      --reporter-junit-export ./report.xml
+      --reporter-junit-export "$CI_PROJECT_DIR/report.xml"
   artifacts:
     paths:
       - report.xml
@@ -264,5 +264,5 @@ uninstal_test_deploy_and_namespace:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: manual
   script:
-    - helm uninstall test-deploy --keep-history
+    - helm uninstall test-deploy -n test-deploy-$CI_PIPELINE_ID --keep-history
     - kubectl delete namespace test-deploy-$CI_PIPELINE_ID
