@@ -141,7 +141,7 @@ unit_test_booking_service:
     POSTGRES_DB: "reservations_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
