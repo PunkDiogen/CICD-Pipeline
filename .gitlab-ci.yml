@@ -13,7 +13,7 @@ variables:
  USER: "punkdiogen"
  PASSWORD: "dckr_pat_TbSm6n9tHnwKxJMXfMYyEDJ99a0"
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
- IMAGE_TAG: "v2"
+ IMAGE_TAG: "v2.0.1"
  HOTEL_SERVICE_HOST: "localhost"
  HOTEL_SERVICE_PORT: "9997"
  PAYMENT_SERVICE_HOST: "localhost"
@@ -79,7 +79,7 @@ variables:
 build_booking:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "booking"
+    SERVICE_NAME: "booking-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/booking-service"
   <<: *build_image
@@ -87,7 +87,7 @@ build_booking:
 build_gateway:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "gateway"
+    SERVICE_NAME: "gateway-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/gateway-service"
   <<: *build_image
@@ -95,7 +95,7 @@ build_gateway:
 build_hotel:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "hotel"
+    SERVICE_NAME: "hotel-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/hotel-service"
   <<: *build_image
@@ -103,7 +103,7 @@ build_hotel:
 build_loyalty:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "loyalty"
+    SERVICE_NAME: "loyalty-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/loyalty-service"
   <<: *build_image
@@ -111,7 +111,7 @@ build_loyalty:
 build_payment:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "payment"
+    SERVICE_NAME: "payment-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/payment-service"
   <<: *build_image
@@ -119,7 +119,7 @@ build_payment:
 build_report:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "report"
+    SERVICE_NAME: "report-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/report-service"
   <<: *build_image
@@ -127,7 +127,7 @@ build_report:
 build_session:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "session"
+    SERVICE_NAME: "session-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/session-service"
   <<: *build_image
@@ -223,7 +223,7 @@ create_namespace_and_deploy_services:
   stage: depoloy_test
   image: alpine/helm:3.12.0
   script:
-    - helm install test-deploy src/booking_service/booking_service-0.1.0.tgz
+    - helm install test-deploy src/test_deploy/booking_service-0.1.0.tgz
       --namespace="test-deploy-$CI_PIPELINE_ID"
       --create-namespace
       --set secrets.postgres.user="punkdiogen"
@@ -242,7 +242,7 @@ postman_test:
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: delayed
-    start_in: 3 minutes
+    start_in: 2 minutes
   script:
     - newman run src/application_tests.postman_collection.json
       --env-var GATEWAY_HOST=gateway-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
