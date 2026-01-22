@@ -146,3 +146,7 @@ src/rbac/
 kuber
 src/manifests/
 
+gitlabCi
+src/values.yaml
+src/token.yaml
+
