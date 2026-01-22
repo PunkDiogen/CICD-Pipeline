@@ -3,15 +3,17 @@ stages:
   - uni_test
   - depoloy_test
   - postman_test
+  - uninstal_test
   
 #=========VAR============================
+
 variables:
  DOCKER_CONFIG: /kaniko/.docker
  REGISTRY: "https://index.docker.io/v1/"
  USER: "punkdiogen"
  PASSWORD: "dckr_pat_TbSm6n9tHnwKxJMXfMYyEDJ99a0"
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
- IMAGE_TAG: "v2"
+ IMAGE_TAG: "v2.0.1"
  HOTEL_SERVICE_HOST: "localhost"
  HOTEL_SERVICE_PORT: "9997"
  PAYMENT_SERVICE_HOST: "localhost"
@@ -77,7 +79,7 @@ variables:
 build_booking:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "booking"
+    SERVICE_NAME: "booking-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/booking-service"
   <<: *build_image
@@ -85,7 +87,7 @@ build_booking:
 build_gateway:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "gateway"
+    SERVICE_NAME: "gateway-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/gateway-service"
   <<: *build_image
@@ -93,7 +95,7 @@ build_gateway:
 build_hotel:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "hotel"
+    SERVICE_NAME: "hotel-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/hotel-service"
   <<: *build_image
@@ -101,7 +103,7 @@ build_hotel:
 build_loyalty:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "loyalty"
+    SERVICE_NAME: "loyalty-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/loyalty-service"
   <<: *build_image
@@ -109,7 +111,7 @@ build_loyalty:
 build_payment:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "payment"
+    SERVICE_NAME: "payment-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/payment-service"
   <<: *build_image
@@ -117,7 +119,7 @@ build_payment:
 build_report:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "report"
+    SERVICE_NAME: "report-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/report-service"
   <<: *build_image
@@ -125,7 +127,7 @@ build_report:
 build_session:
   <<: *build_templates
   variables:
-    SERVICE_NAME: "session"
+    SERVICE_NAME: "session-service"
     IMAGE_NAME: "$USER/$SERVICE_NAME:$IMAGE_TAG"
     CONTEXT: "src/services/session-service"
   <<: *build_image
@@ -139,7 +141,7 @@ unit_test_booking_service:
     POSTGRES_DB: "reservations_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -151,7 +153,7 @@ unit_test_hotel_service:
     POSTGRES_DB: "hotels_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -163,7 +165,7 @@ unit_test_loyalty_service:
     POSTGRES_DB: "balances_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -175,7 +177,7 @@ unit_test_payment_service:
     POSTGRES_DB: "payments_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -187,7 +189,7 @@ unit_test_report_service:
     POSTGRES_DB: "statistics_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -199,7 +201,7 @@ unit_test_session_service:
     POSTGRES_DB: "hotels_db"
   script:
     - cd "$CONTEXT"
-    - mvn test
+    - mvn test -DprivateKey="test_key" -DpublicKey="test_pub_key" -Djwt.enabled=false
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -221,13 +223,13 @@ create_namespace_and_deploy_services:
   stage: depoloy_test
   image: alpine/helm:3.12.0
   script:
-    - helm install test-deploy src/booking_service/booking_service-0.1.0.tgz
-      --namespace="$CI_PIPELINE_ID"
+    - helm install test-deploy src/test_deploy/booking_service-0.1.0.tgz
+      --namespace="test-deploy-$CI_PIPELINE_ID"
       --create-namespace
       --set secrets.postgres.user="punkdiogen"
       --set secrets.postgres.password="qwerty"
       --set secrets.rabbit.user="punkdiogen"
-      --set secrets.rabbit.password="qwerty""
+      --set secrets.rabbit.password="qwerty"
   rules:
   - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
     when: always
@@ -237,5 +239,31 @@ postman_test:
   image: postman/newman:alpine
   needs:
     - job: create_namespace_and_deploy_services
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: delayed
+    start_in: 2 minutes
   script:
     - newman run src/application_tests.postman_collection.json
+      --env-var GATEWAY_HOST=gateway-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
+      --env-var USER_HOST=session-svc.test-deploy-$CI_PIPELINE_ID.svc.cluster.local
+      --env-var GATEWAY_PORT=8087
+      --env-var USERS_PORT=8081
+      -r cli,junit
+      --reporter-junit-export ./report.xml
+  artifacts:
+    paths:
+      - report.xml
+    reports:
+      junit: report.xml
+    expire_in: 10 days
+
+uninstal_test_deploy_and_namespace:
+  stage: uninstal_test
+  image: alpine/k8s:1.32.11
+  rules:
+  - if: '$CI_COMMIT_BRANCH =~ /^feature_/'
+    when: manual
+  script:
+    - helm uninstall test-deploy -n test-deploy-$CI_PIPELINE_ID --keep-history
+    - kubectl delete namespace test-deploy-$CI_PIPELINE_ID
