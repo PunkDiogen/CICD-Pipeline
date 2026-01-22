@@ -132,3 +132,17 @@ dkms.conf
 
 Vagrantfile
 .vagrant/
+
+helm
+src/stage_deploy/
+src/test_deploy/
+
+kaniko
+src/kaniko/
+
+rbac
+src/rbac/
+
+kuber
+src/manifests/
+
