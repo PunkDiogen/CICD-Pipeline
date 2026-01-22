@@ -1,5 +1,0 @@
-apiVersion: v2
-name: booking_service
-description: A Helm chart for deploying booking service
-version: 0.1.0
-appVersion: "1.16.0"

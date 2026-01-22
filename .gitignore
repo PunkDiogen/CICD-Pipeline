@@ -134,17 +134,17 @@ Vagrantfile
 .vagrant/
 
 helm
-src/stage_deploy/
-src/test_deploy/
+src/stage_deploy
+src/test_deploy
 
 kaniko
-src/kaniko/
+src/kaniko
 
 rbac
-src/rbac/
+src/rbac
 
 kuber
-src/manifests/
+src/manifests
 
 gitlabCi
 src/values.yaml
