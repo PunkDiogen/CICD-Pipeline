@@ -1,0 +1,551 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-session"
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: "session"
+
+  template:
+      metadata:
+        labels:
+          app: "session"
+
+      spec:
+        containers:
+          - name: "session"
+            image: "{{ .Values.session.image }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "session.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "users_db"
+              
+              - name: "SERVER_ADDRESS"
+                value: "0.0.0.0"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-hotel"
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: "hotel"
+
+  template:
+      metadata:
+        labels:
+          app: "hotel"
+
+      spec:
+        containers:
+          - name: "hotel"
+            image: "{{ .Values.hotel.image }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "hotel.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "hotels_db"
+              
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-payment"
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: "payment"
+
+  template:
+      metadata:
+        labels:
+          app: "payment"
+
+      spec:
+        containers:
+          - name: "payment"
+            image: "{{ .Values.payment.image }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "payment.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "payments_db"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-loyalty"
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: "loyalty"
+
+  template:
+      metadata:
+        labels:
+          app: "loyalty"
+
+      spec:
+        containers:
+          - name: "loyalty"
+            image: "{{ .Values.loyalty.image }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "loyalty.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "POSTGRES_DB"
+                value: "balances_db"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-report"
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: "report"
+
+  template:
+      metadata:
+        labels:
+          app: "report"
+
+      spec:
+        containers:
+          - name: "report"
+            image: "{{ .Values.report.image }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "report.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "RABBIT_MQ_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.host"
+
+              - name: "RABBIT_MQ_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.port"
+              
+              - name: "RABBIT_MQ_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "RABBITMQ_USER"
+
+              - name: "RABBIT_MQ_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "RABBITMQ_PASSWORD"
+
+              - name: "RABBIT_MQ_QUEUE_NAME"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.queue"
+
+              - name: "RABBIT_MQ_EXCHANGE"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.exchange"
+
+              - name: "POSTGRES_DB"
+                value: "statistics_db"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-booking"
+
+spec:
+  strategy:
+    type: Recreate
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: "booking"
+
+  template:
+      metadata:
+        labels:
+          app: "booking"
+
+      spec:
+        containers:
+          - name: "booking"
+            image: "{{ .Values.booking.image }}:{{ .Values.booking.tag }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "booking.port"
+
+              - name: "POSTGRES_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.host"
+              
+              - name: "POSTGRES_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "postgres.port"
+            
+              - name: "POSTGRES_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_USER"
+            
+              - name: "POSTGRES_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "POSTGRES_PASSWORD"
+
+              - name: "RABBIT_MQ_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.host"
+
+              - name: "RABBIT_MQ_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.port"
+              
+              - name: "RABBIT_MQ_USER"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "RABBITMQ_USER"
+
+              - name: "RABBIT_MQ_PASSWORD"
+                valueFrom:
+                  secretKeyRef:
+                      name: {{ .Release.Name }}-secret
+                      key: "RABBITMQ_PASSWORD"
+
+              - name: "HOTEL_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "hotel.host"
+
+              - name: "HOTEL_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "hotel.port"
+              
+              - name: "PAYMENT_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "payment.host"
+
+              - name: "PAYMENT_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "payment.port"
+
+              - name: "LOYALTY_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "loyalty.host"
+
+              - name: "LOYALTY_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "loyalty.port"
+
+
+              - name: "RABBIT_MQ_QUEUE_NAME"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.queue"
+
+              - name: "RABBIT_MQ_EXCHANGE"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "rabbitmq.exchange"
+
+              - name: "POSTGRES_DB"
+                value: "reservations_db"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-gateway"
+
+spec:
+  replicas: {{ .Values.gateway.replicaCount }}
+  selector:
+    matchLabels:
+      app: "gateway"
+
+  template:
+      metadata:
+        labels:
+          app: "gateway"
+
+      spec:
+        containers:
+          - name: "gateway"
+            image: "{{ .Values.gateway.image }}"
+
+            env:
+              - name: "SERVER_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "gateway.port"
+              
+              - name: "SESSION_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "session.host"
+
+              - name: "SESSION_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "session.port"
+
+              - name: "HOTEL_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "hotel.host"
+
+              - name: "HOTEL_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "hotel.port"
+
+              - name: "BOOKING_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "booking.host"
+
+              - name: "BOOKING_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "booking.port"
+
+              - name: "PAYMENT_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "payment.host"
+
+              - name: "PAYMENT_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "payment.port"
+
+              - name: "LOYALTY_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "loyalty.host"
+
+              - name: "LOYALTY_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "loyalty.port"
+
+              - name: "REPORT_SERVICE_HOST"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "report.host"
+
+              - name: "REPORT_SERVICE_PORT"
+                valueFrom:
+                  configMapKeyRef:
+                      name: {{ .Release.Name }}-config
+                      key: "report.port"
+
+              - name: "SERVER_ADDRESS"
+                value: "0.0.0.0"

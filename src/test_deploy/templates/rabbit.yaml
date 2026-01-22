@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-rabbit"
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "rabbit"
+
+  template:
+    metadata:
+      labels:
+        app: "rabbit"
+  
+
+    spec:
+      containers:
+        - name: "rabbit"
+          image: "{{ .Values.rabbit.image }}:{{ .Values.rabbit.tag }}"
+          ports:
+            - containerPort: {{ .Values.rabbit.port }}
+          env:
+          - name: "RABBITMQ_DEFAULT_USER" 
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-secret
+                key: "RABBITMQ_USER"
+
+          - name: "RABBITMQ_DEFAULT_PASS" 
+            valueFrom:
+              secretKeyRef:
+                name: {{ .Release.Name }}-secret
+                key: "RABBITMQ_PASSWORD"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: "rabbitmq-svc"
+
+spec:
+  selector:
+    app: "rabbit"
+
+  ports:
+    - port: 5672
+      targetPort: 5672

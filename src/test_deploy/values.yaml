@@ -1,0 +1,43 @@
+replicaCount: 1
+
+session:
+  image: punkdiogen/session-service
+
+hotel:
+  image: punkdiogen/hotel-service
+
+payment:
+  image: punkdiogen/payment-service
+
+loyalty:
+  image: punkdiogen/loyalty-service
+
+report:
+  image: punkdiogen/report-service
+
+booking:
+  image: punkdiogen/booking-service
+  tag: v2.0.1
+
+gateway:
+  image: punkdiogen/gateway-service
+  replicaCount: 2
+
+postgres:
+  image: postgres
+  tag: 13-alpine
+  port: 5432
+
+rabbit:
+  image: rabbitmq
+  tag: 3-management-alpine
+  port: 5672
+
+secrets:
+  postgres:
+    user: ""
+    password: ""
+
+  rabbit:
+    user: ""
+    password: ""
