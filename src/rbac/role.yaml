@@ -5,6 +5,8 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: 
+      - "ingresses"
+      - "persistentvolumeclaims"
       - "secrets"
       - "pods"
       - "pods/exec"
@@ -22,4 +24,10 @@ rules:
       - "statefulsets"
       - "daemonsets"
       - "replicasets"
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+
+  - apiGroups: ["networking.k8s.io"]
+    resources:
+      - "ingresses"
+      - "ingressclasses"
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
