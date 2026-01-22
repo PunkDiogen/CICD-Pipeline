@@ -149,4 +149,5 @@ src/manifests/
 gitlabCi
 src/values.yaml
 src/token.yaml
+src/config.toml
 
