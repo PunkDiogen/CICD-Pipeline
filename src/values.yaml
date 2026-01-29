@@ -1,0 +1,30 @@
+gitlabUrl: "https://git.21-school.ru"
+
+serviceAccount:
+  create: false
+  name: gitlab-runner
+
+
+extraEnvFrom:
+  REGISTRATION_TOKEN:
+    secretKeyRef:
+      name: gitlab-runner-secret
+      key: runner-registration-token
+
+
+runners:
+  config: |
+    [[runners]]
+      name = "kubernetes-runner"
+      url = "{{.Values.gitlabUrl}}"
+      token = "${REGISTRATION_TOKEN}"
+      executor = "kubernetes"
+
+      [runners.kubernetes]
+        namespace = "gitlab-runner"
+        service_account = "gitlab-runner"
+        image = "docker:stable"
+        cpu_request = "100m"
+        cpu_limit = "2"
+        memory_request = "500Mi"
+        memory_limit = "2Gi"
