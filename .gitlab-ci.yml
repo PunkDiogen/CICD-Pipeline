@@ -12,7 +12,7 @@ variables:
  DOCKER_CONFIG: /kaniko/.docker
  REGISTRY: "https://index.docker.io/v1/"
  USER: "punkdiogen"
- PASSWORD: "dckr_pat_TbSm6n9tHnwKxJMXfMYyEDJ99a0"
+ PASSWORD: "example-docker-token"
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
  IMAGE_TAG: "v2.0.1"
  HOTEL_SERVICE_HOST: "localhost"
