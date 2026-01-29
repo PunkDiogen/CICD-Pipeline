@@ -12,7 +12,7 @@ variables:
  DOCKER_CONFIG: /kaniko/.docker
  REGISTRY: "https://index.docker.io/v1/"
  USER: "punkdiogen"
- PASSWORD: "" #example-docker-token
+ #PASSWORD: "" #example-docker-token
  IMAGE: $REGISTRY/$CI_PROJECT_PATH_SLUG
  IMAGE_TAG: "v2.0.1"
  HOTEL_SERVICE_HOST: "localhost"
@@ -30,11 +30,11 @@ variables:
  POSTGRES_HOST: "db"
  POSTGRES_PORT: "5432"
  POSTGRES_USER : "postgres"
- POSTGRES_PASSWORD: "" #example-postgres-password
+ #POSTGRES_PASSWORD: "" #example-postgres-password
  RABBIT_MQ_HOST: "rabbitmq"
  RABBIT_MQ_PORT: "5672"
  RABBIT_MQ_USER: "guest"
- RABBIT_MQ_PASSWORD: "" #example-rabbit-password"
+ #RABBIT_MQ_PASSWORD: "" #example-rabbit-password"
  RABBIT_MQ_QUEUE_NAME: "messagequeue"
  RABBIT_MQ_EXCHANGE: "messagequeue-exchange"
 
